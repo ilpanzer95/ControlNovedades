@@ -1,0 +1,51 @@
+{
+  "rules": {
+    "admins": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid" }
+    },
+    "users": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (root.child('admins').child(auth.uid).exists() || (auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending'))",
+        ".validate": "newData.hasChildren(['legajo','nombre','status','createdAt'])",
+        "legajo": { ".validate": "newData.isString() && newData.val().length <= 30" },
+        "nombre": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "status": { ".validate": "newData.isString() && (newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'blocked')" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+    "novedades": {
+      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || root.child('users').child(auth.uid).child('status').val() === 'approved')",
+      "$id": {
+        ".write": "auth != null && (root.child('admins').child(auth.uid).exists() || root.child('users').child(auth.uid).child('status').val() === 'approved')",
+        "interno": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "obs":     { ".validate": "newData.isString() && newData.val().length <= 1000" },
+        "linea":   { ".validate": "newData.isString() && newData.val().length <= 10" },
+        "area":    { ".validate": "newData.isString() && newData.val().length <= 30" },
+        "ok":      { ".validate": "newData.isBoolean()" },
+        "batch":   { ".validate": "newData.isNumber()" },
+        "$other":  { ".validate": false }
+      }
+    },
+    "audit": {
+      ".indexOn": ["ts"],
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$pid": {
+        ".write": "auth != null && !data.exists() && (root.child('admins').child(auth.uid).exists() || root.child('users').child(auth.uid).child('status').val() === 'approved')",
+        ".validate": "newData.hasChildren(['uid','ts','action']) && newData.child('uid').val() === auth.uid && newData.child('ts').val() === now",
+        "uid":     { ".validate": "newData.isString()" },
+        "legajo":  { ".validate": "newData.isString() && newData.val().length <= 30" },
+        "nombre":  { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "ts":      { ".validate": "newData.isNumber()" },
+        "action":  { ".validate": "newData.isString() && newData.val().length <= 24" },
+        "rid":     { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "interno": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "detail":  { ".validate": "newData.isString() && newData.val().length <= 500" },
+        "$other":  { ".validate": false }
+      }
+    },
+    "$other": { ".validate": false }
+  }
+}

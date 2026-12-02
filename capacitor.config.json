@@ -1,0 +1,6 @@
+{
+  "appId": "com.panzer.novedadesbuses",
+  "appName": "Novedades de buses",
+  "webDir": "www",
+  "server": { "url": "__APP_URL__", "cleartext": false }
+}
