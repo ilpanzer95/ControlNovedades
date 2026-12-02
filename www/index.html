@@ -68,34 +68,76 @@ td input:focus,td select:focus,td textarea:focus{outline:2px solid var(--acc);ou
 table.mini{border-collapse:collapse;width:100%;font-size:14px}table.mini th,table.mini td{border:1px solid var(--bd);padding:4px 6px;text-align:left;vertical-align:top}
 .big{width:min(960px,100%);max-height:90vh;overflow:auto}
 @media print{#lg{display:none!important}}
+
+/* ===== iconos, modo compacto (celular) y modo maximizado ===== */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.hd h1{margin:0}
+.ics{display:flex;gap:6px;align-items:center}
+.ib{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:4px 7px;line-height:1}
+.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mxo{display:none}
+td input.ck{width:24px;height:24px;padding:0;margin:4px auto;display:none;accent-color:var(--ok)}
+#tbar .cnt{margin-left:0}
+/* compacto: celular en vertical */
+body.cp{padding:6px;font-size:13px}
+body.cp .hd{margin-bottom:5px}body.cp h1{font-size:16px}
+body.cp .bar{gap:5px;margin-bottom:5px}
+body.cp button,body.cp select,body.cp input{font-size:12px;padding:3px 6px}
+body.cp .ib{min-width:30px;height:28px;padding:3px 5px}
+body.cp .chips{gap:4px}body.cp .chip{padding:3px 6px;font-size:12px}
+body.cp #fQ{flex:1;min-width:110px}
+body.cp .cnt{font-size:12px}
+body.cp th.e,body.cp td.e,body.cp th.x,body.cp td.x{display:none}
+body.cp table{table-layout:fixed;min-width:400px}
+body.cp th{font-size:11px;padding:3px 4px}
+body.cp th.i,body.cp td.i{width:48px}body.cp th.l,body.cp td.l{width:52px}body.cp th.a,body.cp td.a{width:96px}
+body.cp td input,body.cp td select,body.cp td textarea{font-size:12px;padding:3px 4px}
+body.cp td select{-webkit-appearance:none;appearance:none;text-overflow:clip}
+body.cp td textarea{height:26px!important;white-space:nowrap;overflow:hidden}
+body.cp .sep td{padding:2px 6px;font-size:12px}
+/* maximizado: pantalla completa en horizontal */
+body.max{position:fixed;top:0;left:0;width:100vw;width:100dvw;height:100vh;height:100dvh;margin:0;padding:5px 8px;display:flex;flex-direction:column;overflow:hidden;z-index:10}
+body.max.rot{width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+body.max .hd,body.max #topbar,body.max #tbar{display:none}
+body.max .mxo{display:inline-flex}
+body.max #fbar{flex:none;flex-wrap:nowrap;overflow-x:auto;margin:0 0 5px;padding-bottom:2px}
+body.max #fbar>*{flex:none}body.max #fL{flex-wrap:nowrap}
+body.max #fQ{width:150px}
+body.max #bBack{order:0}body.max #cnt2{order:1}body.max #fA{order:2}body.max #fL{order:3}body.max #fE{order:4}body.max #fQ{order:5}body.max #bReset{order:6}
+body.max .chip{padding:3px 7px;font-size:13px}
+body.max button,body.max select,body.max input{padding:4px 7px}
+body.max .wrap{flex:1;min-height:0;overflow:auto}
+body.max table{min-width:0;width:100%}
+body.max td.c .ck{display:block}body.max td.c button{display:none}
+body.max th.e,body.max td.c{width:44px}
+body.max td.i{width:76px}body.max td.l{width:78px}body.max td.a{width:175px}body.max td.x{width:38px}
+body.max .sep td{padding:2px 8px;font-size:13px}
 </style>
 </head>
 <body>
-<h1>Novedades de buses</h1>
-<div class="bar">
+<div class="hd"><h1>Novedades de buses</h1>
+ <div class="ics"><button class="ib" id="bTh" title="Tema claro/oscuro">🌙</button><button class="ib" id="bOut" title="Salir" aria-label="Salir" style="display:none"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button></div>
+</div>
+<div class="bar" id="topbar">
  <button class="p" id="bPaste">Cargar novedad</button>
- <button id="bPrint">Imprimir vista</button>
- <button id="bCsv">Exportar CSV</button>
  <button id="bPq">Parque móvil</button>
  <button id="bOp">Buses operativos</button>
  <button class="danger" id="bClr">Borrar todo</button>
  <button id="bUsr" style="display:none">👥 Usuarios</button>
  <button id="bLog" style="display:none">📜 Registro</button>
- <button id="bTh">🌙 Oscuro</button>
- <button id="bOut" style="display:none">Salir</button>
- <span class="cnt" id="cnt"></span> <span class="cnt" id="sy"></span>
 </div>
-<div class="bar">
+<div class="bar" id="fbar">
+ <button class="ib mxo" id="bBack" title="Volver a la carga"><svg viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg><span style="margin-left:4px">Volver</span></button>
+ <span class="cnt mxo" id="cnt2" style="margin:0"></span>
  <div id="fL" class="chips"></div>
  <select id="fA"></select>
  <select id="fE"><option value="">Estado: todos</option><option value="p">Pendientes (sin OK)</option><option value="ok">Solo OK</option></select>
  <input id="fQ" type="search" placeholder="Buscar interno o texto">
  <button id="bReset">Limpiar filtros</button>
 </div>
-<div class="bar hint">Atajos en la columna Área (clic en la celda = seleccionarla; clic en la flechita ▾ o Espacio = abrir la lista; o Tab): 1/M Mecánica · 2/G Gomería · 3/C Carrocería · 4/E Elásticos · 5/L Electricista · 6/S Scania · 7/A Aire acond. · 8/V VTV · 9/U SUBE · Borrar = vaciar · Enter baja a la fila siguiente</div>
+<div class="bar" id="tbar"><span class="cnt" id="cnt"></span> <span class="cnt" id="sy"></span><button class="ib" id="bMax" title="Maximizar (pantalla completa horizontal)" aria-label="Maximizar" style="margin-left:auto"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div>
 <div id="ptitle"></div>
 <div class="wrap"><table>
-<thead><tr><th class="e">Estado</th><th class="pc">OK</th><th>Interno</th><th>Observaciones (falla)</th><th>Línea</th><th>Área</th><th class="x"></th></tr></thead>
+<thead><tr><th class="e c">OK</th><th class="pc">OK</th><th class="i">Interno</th><th>Observaciones (falla)</th><th class="l">Línea</th><th class="a">Área</th><th class="x"></th></tr></thead>
 <tbody id="tb"></tbody>
 </table></div>
 
@@ -149,6 +191,7 @@ function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clear
 function ask(m,cb,an){
  $('cfm').textContent=m;cfCb=cb;var o=$('cf'),b=o.firstElementChild;o.style.display='flex';
  var w=b.offsetWidth,h=b.offsetHeight,vw=window.innerWidth,vh=window.innerHeight,x=(vw-w)/2,y=(vh-h)/2;
+ if(document.body.classList.contains('rot')){vw=window.innerHeight;vh=window.innerWidth;x=(vw-w)/2;y=(vh-h)/2;an=null;}
  if(an){var r=an.getBoundingClientRect();x=Math.min(Math.max(8,r.right-w),vw-w-8);y=r.bottom+6;if(y+h>vh-8)y=Math.max(8,r.top-h-6);}
  b.style.left=x+'px';b.style.top=y+'px';$('cfY').focus();
 }
@@ -171,11 +214,11 @@ function filtered(){
   return true;});
 }
 function render(){
- var list=filtered(),h='',last=null;
+ var list=filtered(),h='',last=null,cs=document.body.classList.contains('cp')?4:7;
  list.forEach(function(r){
-  if(r.linea!==last){last=r.linea;h+='<tr class="sep"><td colspan="7">'+(r.linea?'Línea '+esc(r.linea):'Sin línea asignada')+'</td></tr>';}
+  if(r.linea!==last){last=r.linea;h+='<tr class="sep"><td colspan="'+cs+'">'+(r.linea?'Línea '+esc(r.linea):'Sin línea asignada')+'</td></tr>';}
   h+='<tr data-id="'+r.id+'" class="'+(r.ok?'ok':'')+(lastBatch&&r.batch===lastBatch?' new':'')+'">'
-   +'<td class="c e"><button class="'+(r.ok?'okb':'')+'" data-a="ok">'+(r.ok?'OK':'—')+'</button></td>'
+   +'<td class="c e"><button class="'+(r.ok?'okb':'')+'" data-a="ok">'+(r.ok?'OK':'—')+'</button><input type="checkbox" class="ck" data-a="okc"'+(r.ok?' checked':'')+' aria-label="OK"></td>'
    +'<td class="pc"></td>'
    +'<td class="i"><input data-f="interno" value="'+esc(r.interno)+'"><span class="pv">'+esc(r.interno)+'</span></td>'
    +'<td><textarea data-f="obs" rows="1">'+esc(r.obs)+'</textarea><div class="pv">'+esc(r.obs)+'</div></td>'
@@ -183,11 +226,12 @@ function render(){
    +'<td class="a"><select data-f="area">'+opt(AREAS,r.area,'—')+'</select><span class="pv">'+esc(r.area)+'</span></td>'
    +'<td class="x"><button class="del" data-a="del" title="Eliminar">✕</button></td></tr>';
  });
- $('tb').innerHTML=h||'<tr><td colspan="7" style="padding:18px;color:var(--mut)">No hay filas para mostrar.</td></tr>';
+ $('tb').innerHTML=h||'<tr><td colspan="'+cs+'" style="padding:18px;color:var(--mut)">No hay filas para mostrar.</td></tr>';
  grow();
  if(refocus){var rt=$('tb').querySelector('tr[data-id="'+refocus.id+'"] [data-f="'+refocus.f+'"]');if(rt)rt.focus();refocus=null;}
  var pend=rows.filter(function(r){return !r.ok;}).length;
  $('cnt').textContent=list.length+' en vista · '+rows.length+' total · '+pend+' pendientes';
+ $('cnt2').textContent=list.length+' / '+rows.length+' · '+pend+' pend.';
  setTitle();
 }
 function setTitle(){var d=new Date();$('ptitle').textContent='Novedades · '+d.toLocaleDateString('es-AR')+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});}
@@ -200,6 +244,7 @@ $('tb').addEventListener('input',function(e){
 });
 $('tb').addEventListener('change',function(e){
  var tr=e.target.closest('tr');if(!tr)return;var r=find(tr.dataset.id);if(!r)return;var f=e.target.dataset.f;
+ if(e.target.dataset.a==='okc'){r.ok=e.target.checked;save();render();return;}
  if(f==='interno'){r.interno=e.target.value.trim();if(!r.linea)r.linea=lineOf(r.interno);save();render();}
  if(f==='linea'){r.linea=e.target.value;if(r.interno&&r.linea)lmap[r.interno]=r.linea;save();render();}
  if(f==='area'){r.area=e.target.value;save();render();}
@@ -342,14 +387,7 @@ document.addEventListener('paste',function(e){
 ['fL','fA','fE'].forEach(function(id){$(id).onchange=render;});
 $('fQ').oninput=render;
 $('bReset').onclick=function(){var c=$('fL').querySelectorAll('input');for(var i=0;i<c.length;i++)c[i].checked=false;$('fA').value='';$('fE').value='';$('fQ').value='';render();};
-$('bPrint').onclick=function(){try{window.print();}catch(e){}toast('Se imprime solo lo que ves en pantalla. Si no se abre, usá Ctrl+P.');};
 $('bClr').onclick=function(){if(!rows.length)return;ask('¿Borrar TODAS las filas? No se puede deshacer.',function(){rows=[];save();render();},$('bClr'));};
-$('bCsv').onclick=function(){
- var out=['Estado;Interno;Observaciones;Línea;Área'];
- filtered().forEach(function(r){out.push([r.ok?'OK':'',r.interno,'"'+String(r.obs).replace(/"/g,'""').replace(/\r?\n/g,' ')+'"',r.linea,r.area].join(';'));});
- var txt=out.join('\r\n');
- try{navigator.clipboard.writeText(txt).then(function(){toast('Vista copiada: pegala en Excel.');},function(){toast('No se pudo copiar.');});}catch(e){toast('No se pudo copiar.');}
-};
 $('bPq').onclick=function(){$('pqt').value=expandTxt(PARQ);$('pq').style.display='flex';};
 $('pqNo').onclick=function(){$('pq').style.display='none';};
 function operativos(){
@@ -368,13 +406,35 @@ $('rvY').onclick=function(){$('rv').style.display='none';applyReview();};
 $('rvN').onclick=function(){$('rv').style.display='none';pend=null;};
 var THKEY='novedades_tema_v1';
 function curDark(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;}
-function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(THKEY,t);}catch(e){}$('bTh').textContent=t==='dark'?'☀️ Claro':'🌙 Oscuro';}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(THKEY,t);}catch(e){}$('bTh').textContent=t==='dark'?'☀️':'🌙';$('bTh').title=t==='dark'?'Pasar a tema claro':'Pasar a tema oscuro';}
 $('bTh').onclick=function(){setTheme(curDark()?'light':'dark');};
 try{var st=localStorage.getItem(THKEY);setTheme(st||(curDark()?'dark':'light'));}catch(e){}
 $('pqDef').onclick=function(){$('pqt').value=expandTxt(parseParq(PARQ_DEF));};
 $('pqGo').onclick=function(){var t=$('pqt').value;try{localStorage.setItem(PQKEY,t);}catch(e){}setParq(t);var n=fillLines();$('pq').style.display='none';save();render();toast('Parque guardado. '+n+' filas sin línea completadas.');};
 $('fL').innerHTML=LINEAS.concat(['_']).map(function(x){return '<label class="chip"><input type="checkbox" value="'+x+'"> '+(x==='_'?'Sin línea':'Línea '+x)+'</label>';}).join('');
 $('fA').innerHTML=opt(AREAS,'','Área: todas');
+
+
+/* ---- modo compacto (celu) y vista maximizada en horizontal ---- */
+function applyMode(){var b=document.body,was=b.classList.contains('cp');b.classList.toggle('cp',!b.classList.contains('max')&&window.innerWidth<=700);if(was!==b.classList.contains('cp'))render();}
+function fitMax(){var b=document.body;if(!b.classList.contains('max'))return;b.classList.toggle('rot',window.innerHeight>window.innerWidth);}
+function enterMax(){
+ var b=document.body;b.classList.add('max');applyMode();fitMax();render();
+ var p=null;try{p=document.documentElement.requestFullscreen?document.documentElement.requestFullscreen():null;}catch(e){}
+ Promise.resolve(p).catch(function(){}).then(function(){try{return screen.orientation.lock('landscape');}catch(e){}}).catch(function(){}).then(function(){setTimeout(function(){fitMax();render();},400);});
+}
+function exitMax(){
+ var b=document.body;b.classList.remove('max','rot');
+ try{screen.orientation.unlock();}catch(e){}
+ try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
+ applyMode();render();
+}
+$('bMax').onclick=function(){enterMax();try{history.pushState({mx:1},'');}catch(e){}};
+$('bBack').onclick=function(){if(history.state&&history.state.mx)history.back();else exitMax();};
+window.addEventListener('popstate',function(){if(document.body.classList.contains('max'))exitMax();});
+window.addEventListener('resize',function(){applyMode();fitMax();});
+window.addEventListener('orientationchange',function(){setTimeout(function(){fitMax();},250);});
+applyMode();
 
 /* ===== Usuarios + sincronización en tiempo real (Firebase Auth + Realtime Database, REST + SSE) ===== */
 var CFG=window.APP_CONFIG||{};
@@ -432,7 +492,7 @@ function lockOut(){started=false;ready=false;clearTimeout(esT);clearTimeout(flus
  $('bOut').style.display='none';$('bUsr').style.display='none';$('bLog').style.display='none';gate();}
 function logout(){
  function go(){try{localStorage.removeItem(AUTHK);localStorage.removeItem(KEY);localStorage.removeItem(SYNCED_KEY);}catch(e){}location.reload();}
- if(dirty)ask('Hay cambios sin enviar que se van a perder. ¿Salir igual?',go,$('bOut'));else go();}
+ ask(dirty?'Hay cambios sin enviar que se van a perder. ¿Salir igual?':'¿Salir de tu cuenta?',go,$('bOut'));}
 $('lgGo').onclick=function(){
  var l=$('lgL').value.trim(),p=$('lgP').value,n=$('lgN').value.trim();
  if(!l||!p){lgMsg('Completá legajo y contraseña.');return;}
@@ -491,7 +551,7 @@ function setPath(path,val){
   o=o[parts[i]];}
  var last=parts[parts.length-1];
  if(val===null||val===undefined)delete o[last];else o[last]=val;}
-function editing(){var a=document.activeElement;return !!(a&&$('tb').contains(a)&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'));}
+function editing(){var a=document.activeElement;return !!(a&&$('tb').contains(a)&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='checkbox')));}
 function applyTree(){
  rows=Object.keys(tree).sort().map(function(id){var o=tree[id]||{};
   return {id:id,ok:!!o.ok,interno:o.interno||'',obs:o.obs||'',linea:o.linea||'',area:o.area||'',batch:o.batch||0};});
@@ -566,7 +626,7 @@ $('plCsv').onclick=function(){
 /* ---- arranque ---- */
 function startApp(off){
  if(started)return;started=true;
- $('bOut').style.display='';$('bOut').textContent='Salir · '+(me.nombre||me.legajo);
+ $('bOut').style.display='';$('bOut').title='Salir ('+(me.nombre||me.legajo)+')';
  if(me.admin){$('bUsr').style.display='';$('bLog').style.display='';pollPending();pendT=setInterval(pollPending,60000);}
  setSync('wait');
  if(off)setSync('off');else connect();
