@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Novedades de buses</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#070908">
 <style>
-:root{--bg:#f3f3f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--bd:#c9c9c2;--ok:#1f9d55;--okbg:#d5f2e1;--acc:#1b5fd1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171717;--card:#222;--tx:#eee;--mut:#9a9a94;--bd:#454542;--okbg:#17402b;--acc:#6ea0ff}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#171717;--card:#222;--tx:#eee;--mut:#9a9a94;--bd:#454542;--okbg:#17402b;--acc:#6ea0ff}
+:root{--bg:#eef3ef;--card:#fff;--ctl:#fff;--pan:#f6f9f7;--tx:#16201a;--mut:#5d6b62;--bd:#c8d4cc;--ok:#1a9d52;--okbg:#d5f2e1;--acc:#16a34a;--onacc:#fff;--accg:linear-gradient(135deg,#15803d,#16a34a);--bgimg:linear-gradient(180deg,#d6ecdd 0%,#eaf2ec 38%,#f3f6f4 100%);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070908;--card:#18211C;--ctl:#222E27;--pan:#0C1410;--tx:#F2F5F3;--mut:#A3B3A9;--bd:#33433A;--ok:#22C55E;--okbg:#14432B;--acc:#22C55E;--onacc:#04140A;--accg:linear-gradient(135deg,#16A34A,#22C55E);--bgimg:linear-gradient(180deg,#0F3322 0%,#0B1F16 32%,#070908 72%)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#070908;--card:#18211C;--ctl:#222E27;--pan:#0C1410;--tx:#F2F5F3;--mut:#A3B3A9;--bd:#33433A;--ok:#22C55E;--okbg:#14432B;--acc:#22C55E;--onacc:#04140A;--accg:linear-gradient(135deg,#16A34A,#22C55E);--bgimg:linear-gradient(180deg,#0F3322 0%,#0B1F16 32%,#070908 72%)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.3 Arial,Helvetica,sans-serif;padding:12px}
@@ -129,6 +129,51 @@ body.max td.i{width:80px}body.max td.l{width:84px}body.max td.a{width:185px}body
 body.max td.i input,body.max td textarea{pointer-events:none;-webkit-user-select:none;user-select:none}
 body.max td input,body.max td select,body.max td textarea{font-size:15px}
 body.max .sep td{padding:3px 8px;font-size:14px}
+
+/* ===== diseño moderno: negro + verde, tonos medios, bordes redondeados ===== */
+@media screen{
+html{background:var(--bg)}
+body{background-color:var(--bg);background-image:var(--bgimg);background-repeat:no-repeat;background-attachment:fixed;min-height:100vh}
+h1{font-size:21px;font-weight:800}
+button,select,input,textarea{background:var(--ctl);border-radius:12px;padding:7px 11px}
+button.p{background:var(--accg);color:var(--onacc);border:0;font-weight:700}
+button.danger{border-radius:12px}
+.okb{color:var(--onacc)}
+.chip{border-radius:999px}
+.cnt b{color:var(--tx)}
+.wrap{background:var(--pan);border:1px solid var(--bd);border-radius:20px;padding:4px 10px}
+table{border-collapse:separate;border-spacing:0 6px}
+th,td{border:none}
+th{background:var(--pan);color:var(--mut);border-radius:0}
+td{background:var(--card)}
+td.e{border-radius:14px 0 0 14px}td.x{border-radius:0 14px 14px 0}
+body.cp td.e,body.cp td.x{border-radius:0}
+body.cp td.i{border-radius:14px 0 0 14px}body.cp td.a{border-radius:0 14px 14px 0}
+.ok td{background:var(--okbg)}
+.sep td{background:transparent;color:var(--acc);font-size:13px;letter-spacing:.04em;text-transform:uppercase;border-radius:0!important;padding:8px 6px 2px}
+td.l,td.a{padding:4px 3px}
+td.l select{text-align:center;text-align-last:center;font-weight:700;background:var(--ctl);border-radius:10px}
+td.a select{text-align:center;text-align-last:center;color:var(--mut);background:transparent;border:1px solid var(--bd);border-radius:999px}
+td input:focus,td select:focus,td textarea:focus{background:var(--ctl);border-radius:10px}
+.box{border-radius:20px}
+#cf .box{border-radius:16px}
+body.cp #bPaste{flex:1 1 0;min-width:0;height:52px;padding:0 12px;border-radius:16px;font-size:18px}
+body.cp #bMax{width:52px;height:52px;border-radius:16px;color:var(--acc);flex:none}
+body.cp #menuBox{border-radius:18px;background:var(--card)}
+body.cp button,body.cp select,body.cp input{border-radius:14px}
+body.cp .wrap{border-radius:20px}
+body.max .wrap{border-radius:18px}
+body.max{min-height:0;background-attachment:scroll}
+td{vertical-align:middle}
+body.cp table{min-width:0}
+body.cp .wrap{padding:2px 6px}
+body.cp td.i input,body.cp td textarea{padding:10px 5px}
+body.cp td.a select{font-size:14px;padding:8px 2px}
+body.cp td.l select{padding:8px 2px}
+body.cp td.i input{height:38px;padding:0 5px}
+body.max #bBack{background:var(--accg);color:var(--onacc);border:0;font-weight:700}
+td input.ck{border-radius:8px}
+}
 </style>
 </head>
 <body>
@@ -136,7 +181,8 @@ body.max .sep td{padding:3px 8px;font-size:14px}
  <div class="ics"><button class="ib" id="bTh" title="Tema claro/oscuro">🌙</button><button class="ib" id="bMenu" title="Menú" aria-label="Menú"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
 </div>
 <div class="bar" id="topbar">
- <button class="p" id="bPaste">Cargar novedad</button>
+ <button class="p" id="bPaste">＋ Cargar novedad</button>
+ <button class="ib" id="bMax" title="Maximizar (pantalla completa horizontal)" aria-label="Maximizar"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
  <div id="menuBox">
   <button id="bPq">Parque móvil</button>
   <button id="bOp">Buses operativos</button>
@@ -156,7 +202,7 @@ body.max .sep td{padding:3px 8px;font-size:14px}
  <input id="fQ" type="search" placeholder="Buscar interno o texto">
  <button id="bReset">Limpiar filtros</button>
 </div>
-<div class="bar" id="tbar"><span class="cnt" id="cnt"></span> <span class="cnt" id="sy"></span><button class="ib" id="bMax" title="Maximizar (pantalla completa horizontal)" aria-label="Maximizar" style="margin-left:auto"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div>
+<div class="bar" id="tbar"><span class="cnt" id="cnt"></span> <span class="cnt" id="sy"></span></div>
 <div id="ptitle"></div>
 <div class="wrap"><table>
 <thead><tr><th class="e c">OK</th><th class="pc">OK</th><th class="i">Interno</th><th>Observaciones (falla)</th><th class="l">Línea</th><th class="a">Área</th><th class="x"></th></tr></thead>
@@ -260,7 +306,7 @@ function render(){
  grow();
  if(refocus){var rt=$('tb').querySelector('tr[data-id="'+refocus.id+'"] [data-f="'+refocus.f+'"]');if(rt)rt.focus();refocus=null;}
  var pend=rows.filter(function(r){return !r.ok;}).length;
- $('cnt').textContent=list.length+' en vista · '+rows.length+' total · '+pend+' pendientes';
+ $('cnt').innerHTML=list.length+' en vista · '+rows.length+' total · <b>'+pend+' pendientes</b>';
  $('cnt2').textContent=list.length+' / '+rows.length+' · '+pend+' pend.';
  setTitle();
 }
@@ -447,15 +493,24 @@ $('fLs').innerHTML='<option value="">Línea: todas</option>'+LINEAS.map(function
 
 
 /* ---- modo compacto (celu) y vista maximizada en horizontal ---- */
+var CAPJS=window.Capacitor||{};
+function plug(n){try{return CAPJS.isNativePlatform&&CAPJS.isNativePlatform()&&CAPJS.Plugins&&CAPJS.Plugins[n]?CAPJS.Plugins[n]:null;}catch(e){return null;}}
 function applyMode(){var b=document.body,was=b.classList.contains('cp');b.classList.toggle('cp',!b.classList.contains('max')&&window.innerWidth<=700);if(!b.classList.contains('cp'))b.classList.remove('mo');if(was!==b.classList.contains('cp'))render();}
 function fitMax(){var b=document.body;if(!b.classList.contains('max'))return;b.classList.toggle('rot',window.innerHeight>window.innerWidth);}
 function enterMax(){
- var b=document.body;b.classList.add('max');applyMode();fitMax();render();
+ var b=document.body;b.classList.add('max');applyMode();
+ var SO=plug('ScreenOrientation'),SB=plug('StatusBar');
+ if(SB){try{SB.hide();}catch(e){}}
+ if(SO){try{SO.lock({orientation:'landscape'}).catch(function(){}).then(function(){setTimeout(function(){fitMax();render();},450);});}catch(e){}render();return;}
+ fitMax();render();
  var p=null;try{p=document.documentElement.requestFullscreen?document.documentElement.requestFullscreen():null;}catch(e){}
  Promise.resolve(p).catch(function(){}).then(function(){try{return screen.orientation.lock('landscape');}catch(e){}}).catch(function(){}).then(function(){setTimeout(function(){fitMax();render();},400);});
 }
 function exitMax(){
  var b=document.body;b.classList.remove('max','rot');
+ var SO=plug('ScreenOrientation'),SB=plug('StatusBar');
+ if(SB){try{SB.show();}catch(e){}}
+ if(SO){try{SO.lock({orientation:'portrait'}).catch(function(){}).then(function(){setTimeout(function(){try{SO.unlock();}catch(e){}},700);});}catch(e){}}
  try{screen.orientation.unlock();}catch(e){}
  try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
  applyMode();render();
@@ -464,11 +519,21 @@ var MXH='#vista-max';
 try{if(location.hash===MXH)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
 function inMax(){return document.body.classList.contains('max');}
 function backMax(){if(!inMax())return;if(location.hash===MXH){history.back();setTimeout(function(){if(inMax())exitMax();},500);}else exitMax();}
-$('bMax').onclick=function(){enterMax();try{location.hash=MXH;}catch(e){}};
+var AP=plug('App');
+$('bMax').onclick=function(){enterMax();if(!(AP&&AP.addListener)){try{location.hash=MXH;}catch(e){}}};
 $('bBack').onclick=backMax;
 function onNav(){if(inMax()&&location.hash!==MXH)exitMax();}
 window.addEventListener('hashchange',onNav);window.addEventListener('popstate',onNav);
 document.addEventListener('fullscreenchange',function(){if(inMax()&&!document.fullscreenElement)backMax();});
+/* boton/gesto atras del celu (APK) */
+function onBack(){
+ if(inMax()){exitMax();return;}
+ if(document.body.classList.contains('mo')){document.body.classList.remove('mo');return;}
+ var ovs={cf:'cfN',rv:'rvN',dlg:'pNo',pq:'pqNo',op:'opNo',pu:'puX',pl:'plX'};
+ for(var k in ovs){var o=$(k);if(o&&o.style.display==='flex'){$(ovs[k]).click();return;}}
+ ask('¿Querés salir de la app?',function(){try{AP.exitApp();}catch(e){}},null);
+}
+if(AP&&AP.addListener){try{AP.addListener('backButton',onBack);}catch(e){}}
 /* menu de 3 rayitas (celu) */
 $('bMenu').onclick=function(e){e.stopPropagation();document.body.classList.toggle('mo');};
 $('menuBox').addEventListener('click',function(){document.body.classList.remove('mo');});
