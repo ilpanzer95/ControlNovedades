@@ -44,6 +44,9 @@ td input:focus,td select:focus,td textarea:focus{outline:2px solid var(--acc);ou
 .box{background:var(--card);border-radius:10px;padding:14px;width:min(640px,100%)}
 #pt{width:100%;height:200px;font-family:monospace;font-size:13px}
 .hint{color:var(--mut);font-size:13px;margin:4px 0 8px}
+.k-g{border-left:6px solid #1f9d55!important;box-shadow:inset 0 0 14px rgba(31,157,85,.55)}.k-y{border-left:6px solid #e6b800!important;box-shadow:inset 0 0 14px rgba(230,184,0,.55)}.k-r{border-left:6px solid #d93025!important;box-shadow:inset 0 0 14px rgba(217,48,37,.5)}
+#fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:8px;z-index:15}#fab button{width:48px;height:48px;border-radius:50%;font-size:22px;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+@media print{#fab{display:none!important}}
 #ptitle{display:none}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:8px;display:none;z-index:30;max-width:90%}
 @media print{
@@ -185,6 +188,7 @@ td input.ck{border-radius:8px}
  <button class="ib" id="bMax" title="Maximizar (pantalla completa horizontal)" aria-label="Maximizar"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
  <div id="menuBox">
   <button id="bPq">Parque móvil</button>
+  <button id="bIg">Ignoradas (0)</button>
   <button id="bOp">Buses operativos</button>
   <button class="danger" id="bClr">Borrar todo</button>
   <button id="bUsr" style="display:none">👥 Usuarios</button>
@@ -233,6 +237,8 @@ td input.ck{border-radius:8px}
 <div class="ov" id="pq"><div class="box"><b>Parque móvil (buses de cada línea)</b><div class="hint">Cada línea con todos sus coches, uno por uno. Para sumar o sacar un coche, agregalo o borralo de la lista de su línea. Ejemplo: 302: 1801 1802 1803</div><textarea id="pqt" style="width:100%;height:210px;font-family:monospace;font-size:13px"></textarea><div class="bar" style="margin:8px 0 0"><button class="p" id="pqGo">Guardar</button><button id="pqDef">Restaurar original</button><button id="pqNo">Cancelar</button></div></div></div>
 <div class="ov" id="op"><div class="box"><b>Buses operativos</b><div class="hint">Buses con todas sus novedades en OK, por línea. Copiala y mandala por mensaje.</div><textarea id="opt" readonly style="width:100%;height:240px;font-family:monospace;font-size:14px"></textarea><div class="bar" style="margin:8px 0 0"><button class="p" id="opCp">Copiar</button><button id="opNo">Cerrar</button></div></div></div>
 <div class="ov" id="rv"><div class="box" style="max-height:90vh;overflow:auto"><b>Revisión de lo pegado</b><div id="rvb"></div><div class="bar" style="margin:10px 0 0"><button class="p" id="rvY">Confirmar</button><button id="rvN">Cancelar</button></div></div></div>
+<div id="fab"><button class="p" id="fAdd" title="Cargar novedad">＋</button><button id="fUp" title="Ir arriba">↑</button></div>
+<div class="ov" id="ig"><div class="box"><b>Ignoradas y reemplazadas (última carga)</b><div class="hint">Lo que no se cargó porque ya estaba, o se reemplazó por una versión más completa. Revisalo por las dudas: así no se pierde nada.</div><textarea id="igt" readonly style="width:100%;height:240px;font-size:13px"></textarea><div class="bar" style="margin:8px 0 0"><button class="p" id="igNo">Cerrar</button></div></div></div>
 <div id="toast"></div>
 
 <script src="config.js"></script>
@@ -299,7 +305,7 @@ function render(){
    +'<td class="i"><input data-f="interno" value="'+esc(r.interno)+'"><span class="pv">'+esc(r.interno)+'</span></td>'
    +'<td><textarea data-f="obs" rows="1">'+esc(r.obs)+'</textarea><div class="pv">'+esc(r.obs)+'</div></td>'
    +'<td class="l"><select data-f="linea">'+opt(LINEAS,r.linea,'—')+'</select><span class="pv">'+esc(r.linea)+'</span></td>'
-   +'<td class="a"><select data-f="area">'+opt(AREAS,r.area,'—')+'</select><span class="pv">'+esc(r.area)+'</span></td>'
+   +'<td class="a"><select data-f="area" class="'+(cmap&&cmap[r.id]?'k-'+cmap[r.id]:'')+'">'+opt(AREAS,r.area,'—')+'</select><span class="pv">'+esc(r.area)+'</span></td>'
    +'<td class="x"><button class="del" data-a="del" title="Eliminar">✕</button></td></tr>';
  });
  $('tb').innerHTML=h||'<tr><td colspan="'+cs+'" style="padding:18px;color:var(--mut)">No hay filas para mostrar.</td></tr>';
@@ -323,7 +329,7 @@ $('tb').addEventListener('change',function(e){
  if(e.target.dataset.a==='okc'){r.ok=e.target.checked;save();render();return;}
  if(f==='interno'){r.interno=e.target.value.trim();if(!r.linea)r.linea=lineOf(r.interno);save();render();}
  if(f==='linea'){r.linea=e.target.value;if(r.interno&&r.linea)lmap[r.interno]=r.linea;save();render();}
- if(f==='area'){r.area=e.target.value;save();render();}
+ if(f==='area'){r.area=e.target.value;setConf(r.id,'');save();render();}
 });
 $('tb').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;var tr=b.closest('tr');var r=find(tr.dataset.id);if(!r)return;
@@ -351,7 +357,7 @@ $('tb').addEventListener('keydown',function(e){
  if(/^[1-9]$/.test(k))i=+k-1;else if(AKEYS.hasOwnProperty(k))i=AKEYS[k];else if(k==='backspace'||k==='delete')i=-1;else return;
  if(i>=AREAS.length)return;
  e.preventDefault();var r=find(el.closest('tr').dataset.id);if(!r)return;
- r.area=i<0?'':AREAS[i];save();refocus={id:r.id,f:'area'};render();
+ r.area=i<0?'':AREAS[i];setConf(r.id,'');save();refocus={id:r.id,f:'area'};render();
 });
 function addRow(i,o,l){var r={id:uid(),ok:false,interno:i||'',obs:o||'',linea:l||lineOf(i),area:'',batch:curBatch};if(l&&i)lmap[i]=l;rows.push(r);return r;}
 function findLine(s){var m=String(s).match(/(?:^|[\s,;\-])(?:l[ií]nea\s*|l\.?\s*)?(136|302|322|327|503)\s*$/i);return m?m[1]:'';}
@@ -410,7 +416,7 @@ function applyReview(){
  pend=null;save();render();
  toast(a+' agregadas'+(p?', '+p+' reemplazadas':'')+'.');
 }
-function importText(txt,dlg){
+function importTextV1(txt,dlg){
  var items=parseItems(txt);
  if(!items.length){toast('No se encontraron internos en el texto pegado.');return;}
  var n=0,sk=0,seen={};curBatch=Date.now();
@@ -424,6 +430,54 @@ function importText(txt,dlg){
  save();render();
  var nl=rows.filter(function(r){return !r.linea;}).length;
  toast(n+' novedades agregadas'+(sk?' ('+sk+' omitidas/repetidas)':'')+'.'+(nl?' Sin línea: '+nl+'.':''));
+}
+var cmap={};try{cmap=JSON.parse(localStorage.getItem('nbconf')||'{}')||{};}catch(e){cmap={};}
+function setConf(id,c){if(c)cmap[id]=c;else delete cmap[id];try{localStorage.setItem('nbconf',JSON.stringify(cmap));}catch(e){}}
+function nn(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+var KW=[['Gomería',/pinch|empast|rueda|cubierta|neumatic|llanta|gomer/],['Aire acondicionado',/acondic|\ba\.?\/?a\b|enfr|compresor|sin gas/],['Electricista',/\bluz|luces|lampara|velocimetro|ab?uja|aguja|testigo|bocina|timbre|alternador|bateria|tablero|limpiaparabris|cartel|llave de arranque|vigia|medidor|precinto|faro|sirena/],['Carrocería',/espejo|puerta|asiento|rampa|paragolpe|burlete|matafuego|oblea|panel|pollera|parasol|optica|vidrio|zocalo|cinturon/],['Elásticos',/golpea|buje|elastic|tren (delantero|trasero)|cruzado|engras|amortigu|suspension|abrazadera|perno|estabili/],['Mecánica',/freno|temperatura|potencia|reaccion|fuerza|agua|caja|embrague|direccion|turbo|motor|filtro|aceler|se apaga|ahoga|presion|manguera|radiador|se traba|tiron|pierd\w* aire|perdida de aire|cargar aire|urea|lento|selectora|tira (hacia|para)|arrancar|arranca|aceite|escape|catalizador|cinta|pastilla/],['SUBE',/\bsube\b/],['VTV',/vtv/],['Scania',/scania/]];
+function uq(a){return a.filter(function(x,k){return a.indexOf(x)===k;});}
+function classify(f,l,i){
+ var s=nn(f),m=[],yel=false,n=parseInt(i,10)||0;
+ KW.forEach(function(k){if(k[1].test(s))m.push(k[0]);});
+ if(/cambios|pasa de primera/.test(s)&&!/palanca|selectora/.test(s)){var pal=l==='503'||(l==='322'&&n>=2438&&n<=2450);m=m.filter(function(a){return a!=='Mecánica';});m.push(pal?'Mecánica':'Electricista');}
+ if(l==='302')m=m.map(function(a){return a==='Elásticos'?'Mecánica':a;});
+ if(l==='136')m=m.map(function(a){return (a==='Mecánica'||a==='Elásticos')?'Scania':a;});
+ m=uq(m);
+ if(l==='327'&&/potencia reducida|urea/.test(s)){m=['Electricista'];yel=true;}
+ if(!l&&m.some(function(a){return a==='Mecánica'||a==='Elásticos';}))yel=true;
+ return {a:m[0]||'',c:!m.length?'r':(m.length>1||yel)?'y':'g'};
+}
+function groups(o,l,i){
+ var p=o.split(/\s*(?:[,;+]|\s-\s|\s\/\s|\s+y\s|\.\s)\s*/).map(function(x){return x.trim();}).filter(Boolean),out=[],pre='';
+ p.forEach(function(s){if(classify(s,l,i).c==='r'){if(out.length)out[out.length-1]+=', '+s;else pre+=s+', ';}else{out.push(pre+s);pre='';}});
+ if(!out.length)return [{t:o.trim(),a:'',c:'r'}];
+ var g={},ord=[];
+ out.forEach(function(s){var c=classify(s,l,i);if(!g[c.a]){g[c.a]={c:c.c,p:[]};ord.push(c.a);}if(c.c==='y')g[c.a].c='y';g[c.a].p.push(s);});
+ if(ord.length===1)return [{t:o.trim(),a:ord[0],c:g[ord[0]].c}];
+ return ord.map(function(k){return {t:g[k].p.join(', '),a:k,c:g[k].c};});
+}
+var STOP='de el la los las en al un una del que se con por para muy mucho tiene hace esta lado a o e le les es'.split(' ');
+function tk(s){return nn(s).replace(/\ba\.?\/?a\b|aire acond\w*/g,'aireacond').replace(/\bn\/f\b|no (funciona|anda|func\w*)/g,'nf').split(/[^a-z0-9]+/).filter(function(w){return w&&STOP.indexOf(w)<0;}).map(function(w){return w.slice(0,5);});}
+function sub(a,b){return a.length>0&&a.every(function(w){return b.indexOf(w)>=0;});}
+var lastIgn=[];
+function importText(txt,dlg){
+ var items=parseItems(txt);
+ if(!items.length){toast('No se encontraron internos en el texto pegado.');return;}
+ var n=0,ig=0,rp=0;lastIgn=[];curBatch=Date.now();
+ items.forEach(function(it){
+  groups(it.o,it.l||lineOf(it.i),it.i).forEach(function(g){
+   var S=tk(g.t),ex=rows.filter(function(r){return String(r.interno).trim()===it.i&&!r.ok;});
+   var cov=ex.filter(function(r){return sub(S,tk(r.obs));})[0];
+   if(cov){ig++;lastIgn.push(it.i+': '+g.t+'\n   ya estaba como: '+cov.obs);return;}
+   var up=ex.filter(function(r){var T=tk(r.obs);return T.length&&T.length<S.length&&sub(T,S);})[0];
+   if(up){lastIgn.push(it.i+' REEMPLAZADA por una más completa:\n   antes: '+up.obs+'\n   ahora: '+g.t);up.obs=g.t;if(!up.area){up.area=g.a;setConf(up.id,g.c);}up.batch=curBatch;rp++;return;}
+   var r=addRow(it.i,g.t,it.l);r.area=g.a;setConf(r.id,g.c);n++;
+  });
+ });
+ if(n||rp)lastBatch=curBatch;
+ save();render();$('bIg').textContent='Ignoradas ('+lastIgn.length+')';
+ var nl=rows.filter(function(r){return !r.linea;}).length;
+ toast(n+' agregadas'+(rp?', '+rp+' reemplazadas':'')+(ig?', '+ig+' ya estaban (ver Ignoradas)':'')+'.'+(nl?' Sin línea: '+nl+'.':''));
 }
 function importTextOld(txt){
  var n=0,sk=0;
@@ -489,6 +543,11 @@ $('pqDef').onclick=function(){$('pqt').value=expandTxt(parseParq(PARQ_DEF));};
 $('pqGo').onclick=function(){var t=$('pqt').value;try{localStorage.setItem(PQKEY,t);}catch(e){}setParq(t);var n=fillLines();$('pq').style.display='none';save();render();toast('Parque guardado. '+n+' filas sin línea completadas.');};
 $('fL').innerHTML=LINEAS.concat(['_']).map(function(x){return '<label class="chip"><input type="checkbox" value="'+x+'"> '+(x==='_'?'Sin línea':'Línea '+x)+'</label>';}).join('');
 $('fA').innerHTML=opt(AREAS,'','Área: todas');
+$('bIg').onclick=function(){$('igt').value=lastIgn.length?lastIgn.join('\n\n'):'Nada ignorado en la última carga.';$('ig').style.display='flex';};
+$('igNo').onclick=function(){$('ig').style.display='none';};
+window.addEventListener('scroll',function(){$('fab').style.display=window.scrollY>250?'flex':'none';});
+$('fAdd').onclick=function(){$('bPaste').click();};
+$('fUp').onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
 $('fLs').innerHTML='<option value="">Línea: todas</option>'+LINEAS.map(function(x){return '<option value="'+x+'">Línea '+x+'</option>';}).join('')+'<option value="_">Sin línea</option>';
 
 
